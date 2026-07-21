@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaAI — Platform AI untuk Produk Cerdas</title>
+    <meta name="description" content="Bangun asisten AI, otomatiskan workflow, dan hadirkan pengalaman cerdas dengan NovaAI — fondasi teknis yang stabil untuk developer.">
+    <meta name="theme-color" content="#060a14">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235c85ff'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23060a14'/%3E%3Cpath d='M30 70V30l40 40V30' stroke='url(%23g)' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- =========================
+         Navbar
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            Nova<span>AI</span>
+        </div>
+
+        <nav class="nav-menu">
+
+            <a href="#features">Features</a>
+
+            <a href="#pricing">Pricing</a>
+
+            <a href="#dashboard">Solutions</a>
+
+            <a href="#">Docs</a>
+
+        </nav>
+
+        <div class="navbar-actions">
+
+            <button class="icon-btn" id="fullscreenToggle" aria-label="Masuk layar penuh">
+                <svg class="icon-expand" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+                    <path d="M16 3h3a2 2 0 0 1 2 2v3"></path>
+                    <path d="M21 16v3a2 2 0 0 1-2 2h-3"></path>
+                    <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+                </svg>
+                <svg class="icon-compress" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 3v3a2 2 0 0 1-2 2H4"></path>
+                    <path d="M21 8h-3a2 2 0 0 1-2-2V3"></path>
+                    <path d="M3 16h3a2 2 0 0 1 2 2v3"></path>
+                    <path d="M16 21v-3a2 2 0 0 1 2-2h3"></path>
+                </svg>
+            </button>
+
+            <button class="btn">
+                Try AI
+            </button>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- =========================
+         Hero
+    ========================== -->
+
+    <section class="hero">
+
+        <!-- Left -->
+
+        <div class="hero-content">
+
+            <span class="badge">
+                ✦ AI Powered Platform
+            </span>
+
+            <h1>
+
+                Build Smarter
+                Products With
+                <span>Artificial Intelligence</span>
+
+            </h1>
+
+            <p>
+
+                Create AI assistants, automate workflows,
+                and deliver intelligent experiences
+                with modern tools built for developers.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="btn-primary">
+                    Get Started
+                </button>
+
+                <button class="btn-secondary">
+                    Live Demo
+                </button>
+
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-value" data-count="42">0</span><span class="hero-stat-suffix">K+</span>
+                    <span class="hero-stat-label">Pengembang</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value" data-count="99">0</span><span class="hero-stat-suffix">.9%</span>
+                    <span class="hero-stat-label">Waktu Aktif</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value" data-count="120">0</span><span class="hero-stat-suffix">ms</span>
+                    <span class="hero-stat-label">Latensi Rata-rata</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right -->
+
+        <div class="hero-preview">
+
+            <div class="chat-window">
+
+                <div class="chat-window-header">
+                    <div class="chat-window-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <span class="chat-window-title">NovaAI Assistant</span>
+                    <span class="chat-window-status"><i></i>Online</span>
+                </div>
+
+                <div class="chat-window-body" id="chatBody">
+                    <!-- messages injected via script.js -->
+                </div>
+
+                <div class="chat-window-input">
+                    <span class="chat-input-placeholder">Tanyakan apa saja tentang produk Anda...</span>
+                    <span class="chat-send" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 2 11 13"></path>
+                            <path d="M22 2 15 22l-4-9-9-4 20-7Z"></path>
+                        </svg>
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="glow-orb glow-orb-1"></div>
+            <div class="glow-orb glow-orb-2"></div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Trusted
+    ========================== -->
+
+    <section class="trusted">
+
+        <p class="trusted-label">Dipercaya oleh tim engineering di berbagai industri</p>
+
+        <div class="trusted-marquee">
+            <div class="trusted-logos">
+                <span>QUANTIX</span>
+                <span>HELIXA</span>
+                <span>VERTEX&nbsp;LABS</span>
+                <span>NORTHWIND</span>
+                <span>FLUXCORE</span>
+                <span>IONIX</span>
+            </div>
+            <div class="trusted-logos" aria-hidden="true">
+                <span>QUANTIX</span>
+                <span>HELIXA</span>
+                <span>VERTEX&nbsp;LABS</span>
+                <span>NORTHWIND</span>
+                <span>FLUXCORE</span>
+                <span>IONIX</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Features
+    ========================== -->
+
+    <section class="features" id="features">
+
+        <div class="section-heading reveal">
+            <span class="eyebrow">Kapabilitas Inti</span>
+            <h2>Semua yang Anda butuhkan untuk membangun produk AI</h2>
+            <p>Dari prototipe cepat hingga skala produksi — NovaAI menyediakan fondasi teknis yang stabil dan mudah diperluas.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card feature-card-large reveal">
+                <div class="feature-icon">⌘</div>
+                <h3>Model Orchestration</h3>
+                <p>Rutekan permintaan ke model yang paling sesuai secara otomatis, seimbangkan biaya dan latensi tanpa konfigurasi manual.</p>
+                <div class="feature-bars" aria-hidden="true">
+                    <span style="--h:38%"></span>
+                    <span style="--h:62%"></span>
+                    <span style="--h:48%"></span>
+                    <span style="--h:81%"></span>
+                    <span style="--h:56%"></span>
+                    <span style="--h:70%"></span>
+                    <span style="--h:44%"></span>
+                </div>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">◈</div>
+                <h3>Vector Memory</h3>
+                <p>Simpan dan cari konteks jangka panjang dengan penyimpanan vektor yang cepat dan terenkripsi.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">⟡</div>
+                <h3>Realtime Streaming</h3>
+                <p>Kirim respons token demi token untuk pengalaman percakapan yang terasa instan.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">▣</div>
+                <h3>Workflow Automation</h3>
+                <p>Rangkai beberapa agen dan alat menjadi alur kerja otomatis tanpa kode tambahan.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Dashboard Preview
+    ========================== -->
+
+    <section class="dashboard" id="dashboard">
+
+        <div class="section-heading reveal">
+            <span class="eyebrow">Dasbor Terpadu</span>
+            <h2>Pantau performa AI Anda secara langsung</h2>
+            <p>Satu tampilan untuk penggunaan token, latensi, dan biaya di seluruh model yang Anda jalankan.</p>
+        </div>
+
+        <div class="browser-frame reveal">
+
+            <div class="browser-frame-header">
+                <div class="chat-window-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <span class="browser-frame-url">app.novaai.dev/dashboard</span>
+            </div>
+
+            <div class="browser-frame-body">
+
+                <div class="dash-sidebar">
+                    <span class="dash-sidebar-item active">Overview</span>
+                    <span class="dash-sidebar-item">Models</span>
+                    <span class="dash-sidebar-item">Usage</span>
+                    <span class="dash-sidebar-item">Logs</span>
+                    <span class="dash-sidebar-item">Settings</span>
+                </div>
+
+                <div class="dash-main">
+
+                    <div class="dash-cards">
+                        <div class="dash-card">
+                            <span class="dash-card-label">Total Requests</span>
+                            <span class="dash-card-value">1.84M</span>
+                            <span class="dash-card-delta up">+12.4%</span>
+                        </div>
+                        <div class="dash-card">
+                            <span class="dash-card-label">Latensi Rata-rata</span>
+                            <span class="dash-card-value">118ms</span>
+                            <span class="dash-card-delta up">-6.1%</span>
+                        </div>
+                        <div class="dash-card">
+                            <span class="dash-card-label">Biaya Bulan Ini</span>
+                            <span class="dash-card-value">$482</span>
+                            <span class="dash-card-delta down">+3.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-chart" id="dashChart" aria-hidden="true"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Pricing
+    ========================== -->
+
+    <section class="pricing" id="pricing">
+
+        <div class="section-heading reveal">
+            <span class="eyebrow">Harga</span>
+            <h2>Paket yang tumbuh bersama produk Anda</h2>
+            <p>Mulai gratis, upgrade kapan saja sesuai kebutuhan tim.</p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <div class="price-card reveal">
+                <span class="price-name">Starter</span>
+                <div class="price-value"><span class="price-currency">$</span>0<span class="price-period">/bln</span></div>
+                <p class="price-desc">Untuk eksplorasi dan proyek pribadi.</p>
+                <ul class="price-features">
+                    <li>10.000 request / bulan</li>
+                    <li>1 model AI aktif</li>
+                    <li>Dukungan komunitas</li>
+                </ul>
+                <button class="btn-secondary price-btn">Mulai Gratis</button>
+            </div>
+
+            <div class="price-card price-card-featured reveal">
+                <span class="price-badge">Paling Populer</span>
+                <span class="price-name">Pro</span>
+                <div class="price-value"><span class="price-currency">$</span>49<span class="price-period">/bln</span></div>
+                <p class="price-desc">Untuk tim yang membangun produk produksi.</p>
+                <ul class="price-features">
+                    <li>500.000 request / bulan</li>
+                    <li>Model tanpa batas</li>
+                    <li>Vector memory &amp; streaming</li>
+                    <li>Dukungan prioritas</li>
+                </ul>
+                <button class="btn-primary price-btn">Pilih Pro</button>
+            </div>
+
+            <div class="price-card reveal">
+                <span class="price-name">Enterprise</span>
+                <div class="price-value">Kustom</div>
+                <p class="price-desc">Untuk kebutuhan skala besar dan keamanan khusus.</p>
+                <ul class="price-features">
+                    <li>Kuota tanpa batas</li>
+                    <li>SLA khusus &amp; SSO</li>
+                    <li>Manajer akun khusus</li>
+                </ul>
+                <button class="btn-secondary price-btn">Hubungi Kami</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section class="cta">
+
+        <div class="cta-panel reveal">
+            <span class="eyebrow">Mulai Hari Ini</span>
+            <h2>Siap membangun produk AI berikutnya?</h2>
+            <p>Bergabung dengan ribuan tim yang sudah mempercepat pengembangan mereka dengan NovaAI.</p>
+            <div class="cta-buttons">
+                <button class="btn-primary">Get Started Gratis</button>
+                <button class="btn-secondary">Jadwalkan Demo</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Footer
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                <div class="logo">Nova<span>AI</span></div>
+                <p>Fondasi AI untuk produk masa depan.</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <span class="footer-col-title">Produk</span>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#dashboard">Dashboard</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-col-title">Perusahaan</span>
+                    <a href="#">Tentang</a>
+                    <a href="#">Karier</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-col-title">Sumber Daya</span>
+                    <a href="#">Docs</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Status</a>
+                </div>
+            </div>
+
+        </div>
+
+        <p>
+            © 2026 NovaAI. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
