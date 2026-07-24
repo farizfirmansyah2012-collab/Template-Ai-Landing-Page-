@@ -47,20 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 fullscreenToggle.classList.toggle('is-fullscreen', isFullscreen);
                 fullscreenToggle.setAttribute('aria-label', isFullscreen ? 'Keluar layar penuh' : 'Masuk layar penuh');
             });
-
-            /* Browsers block requestFullscreen() without a user gesture —
-               there is no way to enter fullscreen the instant the page loads.
-               The closest allowed behavior: fire on the very first click/tap/
-               keypress anywhere on the page, so it feels automatic. */
-            const autoEnterFullscreen = () => {
-                if (!document.fullscreenElement) {
-                    document.documentElement.requestFullscreen().catch(() => {});
-                }
-                document.removeEventListener('click', autoEnterFullscreen);
-                document.removeEventListener('keydown', autoEnterFullscreen);
-            };
-            document.addEventListener('click', autoEnterFullscreen, { once: true });
-            document.addEventListener('keydown', autoEnterFullscreen, { once: true });
         }
     }
 
